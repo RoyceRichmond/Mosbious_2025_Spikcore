@@ -26,63 +26,44 @@ X2 ZN A1 a_245_69# VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.2112p ps=1.64u w=1.32u
 X3 a_245_69# A2 VSS VPW nfet_05v0 ad=0.2112p pd=1.64u as=0.5808p ps=3.52u w=1.32u l=0.6u
 .ends
 
+.subckt gf180mcu_fd_sc_mcu9t5v0__inv_1$1 I VDD VSS ZN VNW VPW
+X0 ZN I VDD VNW pfet_05v0 ad=0.8052p pd=4.54u as=0.8052p ps=4.54u w=1.83u l=0.5u
+X1 ZN I VSS VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.5808p ps=3.52u w=1.32u l=0.6u
+.ends
+
+.subckt DFF_2phase_1 gated_control PHI_1 D EN PHI_2 Q VDD VSS
+Xgf180mcu_fd_sc_mcu9t5v0__latq_1_0 gf180mcu_fd_sc_mcu9t5v0__latq_1_1/Q PHI_2 Q VDD
++ VSS VDD VSS gf180mcu_fd_sc_mcu9t5v0__latq_1
+Xgf180mcu_fd_sc_mcu9t5v0__nand2_1_0 EN Q VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1$1_0/I
++ VDD VSS gf180mcu_fd_sc_mcu9t5v0__nand2_1
+Xgf180mcu_fd_sc_mcu9t5v0__latq_1_1 D PHI_1 gf180mcu_fd_sc_mcu9t5v0__latq_1_1/Q VDD
++ VSS VDD VSS gf180mcu_fd_sc_mcu9t5v0__latq_1
+Xgf180mcu_fd_sc_mcu9t5v0__inv_1$1_0 gf180mcu_fd_sc_mcu9t5v0__inv_1$1_0/I VDD VSS gated_control
++ VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1$1
+.ends
+
+.subckt ShiftReg_row_10_2$1 gc[1] gc[2] gc[3] gc[4] gc[5] gc[6] gc[7] gc[8] gc[9]
++ gc[10] Q[10] PHI_1 PHI_2 D_in Q[4] Q[9] Q[3] Q[8] Q[5] Q[7] Q[6] Q[1] Q[2] EN VDD
++ VSS
+XDFF_2phase_1_0 gc[10] PHI_1 Q[9] EN PHI_2 Q[10] VDD VSS DFF_2phase_1
+XDFF_2phase_1_1 gc[9] PHI_1 Q[8] EN PHI_2 Q[9] VDD VSS DFF_2phase_1
+XDFF_2phase_1_2 gc[8] PHI_1 Q[7] EN PHI_2 Q[8] VDD VSS DFF_2phase_1
+XDFF_2phase_1_3 gc[7] PHI_1 Q[6] EN PHI_2 Q[7] VDD VSS DFF_2phase_1
+XDFF_2phase_1_4 gc[6] PHI_1 Q[5] EN PHI_2 Q[6] VDD VSS DFF_2phase_1
+XDFF_2phase_1_5 gc[5] PHI_1 Q[4] EN PHI_2 Q[5] VDD VSS DFF_2phase_1
+XDFF_2phase_1_6 gc[4] PHI_1 Q[3] EN PHI_2 Q[4] VDD VSS DFF_2phase_1
+XDFF_2phase_1_7 gc[3] PHI_1 Q[2] EN PHI_2 Q[3] VDD VSS DFF_2phase_1
+XDFF_2phase_1_8 gc[1] PHI_1 D_in EN PHI_2 Q[1] VDD VSS DFF_2phase_1
+XDFF_2phase_1_9 gc[2] PHI_1 Q[1] EN PHI_2 Q[2] VDD VSS DFF_2phase_1
+.ends
+
 .subckt gf180mcu_fd_sc_mcu9t5v0__inv_1 I VDD VSS ZN VNW VPW
 X0 ZN I VDD VNW pfet_05v0 ad=0.8052p pd=4.54u as=0.8052p ps=4.54u w=1.83u l=0.5u
 X1 ZN I VSS VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.5808p ps=3.52u w=1.32u l=0.6u
 .ends
 
-.subckt DFF_2phase_1 gated_control PHI_1 D EN PHI_2 VDD Q VSS
-Xgf180mcu_fd_sc_mcu9t5v0__latq_1_0 gf180mcu_fd_sc_mcu9t5v0__latq_1_1/Q PHI_2 Q VDD
-+ VSS VDD VSS gf180mcu_fd_sc_mcu9t5v0__latq_1
-Xgf180mcu_fd_sc_mcu9t5v0__nand2_1_0 EN Q VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1_0/I
-+ VDD VSS gf180mcu_fd_sc_mcu9t5v0__nand2_1
-Xgf180mcu_fd_sc_mcu9t5v0__latq_1_1 D PHI_1 gf180mcu_fd_sc_mcu9t5v0__latq_1_1/Q VDD
-+ VSS VDD VSS gf180mcu_fd_sc_mcu9t5v0__latq_1
-Xgf180mcu_fd_sc_mcu9t5v0__inv_1_0 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/I VDD VSS gated_control
-+ VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1
-.ends
-
-.subckt ShiftReg_row_10_2$1 gc[1] gc[2] gc[3] gc[4] gc[5] gc[6] gc[7] gc[8] gc[9]
-+ gc[10] Q[10] PHI_2 D_in Q[4] Q[9] Q[3] Q[8] Q[5] Q[7] Q[6] Q[1] Q[2] EN PHI_1 VDD
-+ VSS
-XDFF_2phase_1_0 gc[10] PHI_1 Q[9] EN PHI_2 VDD Q[10] VSS DFF_2phase_1
-XDFF_2phase_1_1 gc[9] PHI_1 Q[8] EN PHI_2 VDD Q[9] VSS DFF_2phase_1
-XDFF_2phase_1_2 gc[8] PHI_1 Q[7] EN PHI_2 VDD Q[8] VSS DFF_2phase_1
-XDFF_2phase_1_3 gc[7] PHI_1 Q[6] EN PHI_2 VDD Q[7] VSS DFF_2phase_1
-XDFF_2phase_1_4 gc[6] PHI_1 Q[5] EN PHI_2 VDD Q[6] VSS DFF_2phase_1
-XDFF_2phase_1_5 gc[5] PHI_1 Q[4] EN PHI_2 VDD Q[5] VSS DFF_2phase_1
-XDFF_2phase_1_6 gc[4] PHI_1 Q[3] EN PHI_2 VDD Q[4] VSS DFF_2phase_1
-XDFF_2phase_1_7 gc[3] PHI_1 Q[2] EN PHI_2 VDD Q[3] VSS DFF_2phase_1
-XDFF_2phase_1_8 gc[1] PHI_1 D_in EN PHI_2 VDD Q[1] VSS DFF_2phase_1
-XDFF_2phase_1_9 gc[2] PHI_1 Q[1] EN PHI_2 VDD Q[2] VSS DFF_2phase_1
-.ends
-
-.subckt pfet a_1534_0# a_2174_0# a_1054_0# a_734_0# a_828_n136# a_28_n136# a_2588_n136#
-+ a_1694_0# a_254_0# a_1628_n136# a_894_0# a_188_n136# a_988_n136# a_1788_n136# a_2334_0#
-+ a_348_n136# a_1214_0# a_1148_n136# a_1854_0# a_414_0# a_2108_n136# a_2494_0# a_n92_0#
-+ a_1948_n136# a_1374_0# a_94_0# a_574_0# a_508_n136# a_2268_n136# a_1308_n136# a_2014_0#
-+ a_668_n136# a_2428_n136# a_1468_n136# a_2654_0# w_n230_n138#
-X0 a_1214_0# a_1148_n136# a_1054_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X1 a_2654_0# a_2588_n136# a_2494_0# w_n230_n138# pfet_03v3 ad=2.6p pd=9.3u as=1.04p ps=4.52u w=4u l=0.28u
-X2 a_734_0# a_668_n136# a_574_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X3 a_2494_0# a_2428_n136# a_2334_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X4 a_254_0# a_188_n136# a_94_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X5 a_574_0# a_508_n136# a_414_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X6 a_2014_0# a_1948_n136# a_1854_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X7 a_1534_0# a_1468_n136# a_1374_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X8 a_1374_0# a_1308_n136# a_1214_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X9 a_1054_0# a_988_n136# a_894_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X10 a_894_0# a_828_n136# a_734_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X11 a_2334_0# a_2268_n136# a_2174_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X12 a_94_0# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=2.6p ps=9.3u w=4u l=0.28u
-X13 a_2174_0# a_2108_n136# a_2014_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X14 a_414_0# a_348_n136# a_254_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X15 a_1854_0# a_1788_n136# a_1694_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-X16 a_1694_0# a_1628_n136# a_1534_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
-.ends
-
-.subckt nfet vss a_734_0# a_510_n132# a_254_0# a_894_0# a_670_n132# a_830_n132# a_414_0#
-+ a_30_n132# a_n84_0# a_94_0# a_190_n132# a_574_0# a_350_n132#
+.subckt nfet$1 vss a_734_0# a_510_n132# a_254_0# a_894_0# a_670_n132# a_830_n132#
++ a_414_0# a_30_n132# a_n84_0# a_94_0# a_190_n132# a_574_0# a_350_n132#
 X0 a_734_0# a_670_n132# a_574_0# vss nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
 X1 a_254_0# a_190_n132# a_94_0# vss nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
 X2 a_574_0# a_510_n132# a_414_0# vss nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
@@ -91,40 +72,77 @@ X4 a_94_0# a_30_n132# a_n84_0# vss nfet_03v3 ad=1.04p pd=4.52u as=2.44p ps=9.22u
 X5 a_414_0# a_350_n132# a_254_0# vss nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
 .ends
 
-.subckt swmatrix_Tgate VSS VDD T1 gated_control T2
-Xpfet_0 T2 T2 T1 T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2
-+ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2
-+ T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ T1 T1 T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 VDD pfet
-Xgf180mcu_fd_sc_mcu9t5v0__inv_1_0 gated_control VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1
-Xnfet_0 VSS T2 gated_control T1 T1 gated_control gated_control T2 gated_control T1
-+ T2 gated_control T1 gated_control nfet
+.subckt pfet$1 a_1534_0# a_2174_0# a_1054_0# a_734_0# a_828_n136# a_28_n136# a_2588_n136#
++ a_1694_0# a_254_0# a_1628_n136# a_894_0# a_188_n136# a_988_n136# a_2814_0# a_2748_n136#
++ a_1788_n136# a_2334_0# a_348_n136# a_1214_0# a_1148_n136# a_1854_0# a_414_0# a_2108_n136#
++ a_2494_0# a_n92_0# a_1948_n136# a_1374_0# a_94_0# a_574_0# a_508_n136# a_2268_n136#
++ a_1308_n136# a_2014_0# a_668_n136# a_2428_n136# a_1468_n136# a_2654_0# w_n230_n138#
+X0 a_1214_0# a_1148_n136# a_1054_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X1 a_2654_0# a_2588_n136# a_2494_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X2 a_734_0# a_668_n136# a_574_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X3 a_2494_0# a_2428_n136# a_2334_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X4 a_254_0# a_188_n136# a_94_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X5 a_574_0# a_508_n136# a_414_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X6 a_2014_0# a_1948_n136# a_1854_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X7 a_1534_0# a_1468_n136# a_1374_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X8 a_1374_0# a_1308_n136# a_1214_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X9 a_1054_0# a_988_n136# a_894_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X10 a_2814_0# a_2748_n136# a_2654_0# w_n230_n138# pfet_03v3 ad=2.6p pd=9.3u as=1.04p ps=4.52u w=4u l=0.28u
+X11 a_894_0# a_828_n136# a_734_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X12 a_2334_0# a_2268_n136# a_2174_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X13 a_94_0# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=2.6p ps=9.3u w=4u l=0.28u
+X14 a_2174_0# a_2108_n136# a_2014_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X15 a_414_0# a_348_n136# a_254_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X16 a_1854_0# a_1788_n136# a_1694_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
+X17 a_1694_0# a_1628_n136# a_1534_0# w_n230_n138# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.28u
 .ends
 
-.subckt swmatrix_row_10 pin BUS[2] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9] BUS[10] enable
-+ BUS[4] BUS[3] phi_2 D_in phi_1 d_out BUS[1] vss vdd
+.subckt swmatrix_Tgate VSS VDD T1 gated_control T2
+Xgf180mcu_fd_sc_mcu9t5v0__inv_1_0 gated_control VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ VDD VSS gf180mcu_fd_sc_mcu9t5v0__inv_1
+Xnfet$1_0 VSS T2 gated_control T1 T1 gated_control gated_control T2 gated_control
++ T1 T2 gated_control T1 gated_control nfet$1
+Xpfet$1_0 T1 T1 T2 T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1
++ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ T1 T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T1 T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ T2 T2 T1 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
++ gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN T2 VDD pfet$1
+.ends
+
+.subckt swmatrix_row_10 pin BUS[1] BUS[2] BUS[3] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] d_out ShiftReg_row_10_2$1_0/EN BUS[4] swmatrix_Tgate_9/VDD ShiftReg_row_10_2$1_0/D_in
++ ShiftReg_row_10_2$1_0/PHI_2 VSUBS ShiftReg_row_10_2$1_0/PHI_1
 XShiftReg_row_10_2$1_0 ShiftReg_row_10_2$1_0/gc[1] ShiftReg_row_10_2$1_0/gc[2] ShiftReg_row_10_2$1_0/gc[3]
 + ShiftReg_row_10_2$1_0/gc[4] ShiftReg_row_10_2$1_0/gc[5] ShiftReg_row_10_2$1_0/gc[6]
 + ShiftReg_row_10_2$1_0/gc[7] ShiftReg_row_10_2$1_0/gc[8] ShiftReg_row_10_2$1_0/gc[9]
-+ ShiftReg_row_10_2$1_0/gc[10] d_out phi_2 D_in ShiftReg_row_10_2$1_0/Q[4] ShiftReg_row_10_2$1_0/Q[9]
++ ShiftReg_row_10_2$1_0/gc[10] d_out ShiftReg_row_10_2$1_0/PHI_1 ShiftReg_row_10_2$1_0/PHI_2
++ ShiftReg_row_10_2$1_0/D_in ShiftReg_row_10_2$1_0/Q[4] ShiftReg_row_10_2$1_0/Q[9]
 + ShiftReg_row_10_2$1_0/Q[3] ShiftReg_row_10_2$1_0/Q[8] ShiftReg_row_10_2$1_0/Q[5]
 + ShiftReg_row_10_2$1_0/Q[7] ShiftReg_row_10_2$1_0/Q[6] ShiftReg_row_10_2$1_0/Q[1]
-+ ShiftReg_row_10_2$1_0/Q[2] enable phi_1 vdd vss ShiftReg_row_10_2$1
-Xswmatrix_Tgate_0 vss vdd pin ShiftReg_row_10_2$1_0/gc[7] BUS[7] swmatrix_Tgate
-Xswmatrix_Tgate_1 vss vdd pin ShiftReg_row_10_2$1_0/gc[9] BUS[9] swmatrix_Tgate
-Xswmatrix_Tgate_2 vss vdd pin ShiftReg_row_10_2$1_0/gc[10] BUS[10] swmatrix_Tgate
-Xswmatrix_Tgate_3 vss vdd pin ShiftReg_row_10_2$1_0/gc[8] BUS[8] swmatrix_Tgate
-Xswmatrix_Tgate_4 vss vdd pin ShiftReg_row_10_2$1_0/gc[3] BUS[3] swmatrix_Tgate
-Xswmatrix_Tgate_5 vss vdd pin ShiftReg_row_10_2$1_0/gc[5] BUS[5] swmatrix_Tgate
-Xswmatrix_Tgate_6 vss vdd pin ShiftReg_row_10_2$1_0/gc[6] BUS[6] swmatrix_Tgate
-Xswmatrix_Tgate_7 vss vdd pin ShiftReg_row_10_2$1_0/gc[4] BUS[4] swmatrix_Tgate
-Xswmatrix_Tgate_8 vss vdd pin ShiftReg_row_10_2$1_0/gc[2] BUS[2] swmatrix_Tgate
-Xswmatrix_Tgate_9 vss vdd pin ShiftReg_row_10_2$1_0/gc[1] BUS[1] swmatrix_Tgate
++ ShiftReg_row_10_2$1_0/Q[2] ShiftReg_row_10_2$1_0/EN swmatrix_Tgate_9/VDD VSUBS ShiftReg_row_10_2$1
+Xswmatrix_Tgate_0 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[7] BUS[7]
++ swmatrix_Tgate
+Xswmatrix_Tgate_1 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[9] BUS[9]
++ swmatrix_Tgate
+Xswmatrix_Tgate_2 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[10] BUS[10]
++ swmatrix_Tgate
+Xswmatrix_Tgate_3 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[8] BUS[8]
++ swmatrix_Tgate
+Xswmatrix_Tgate_4 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[3] BUS[3]
++ swmatrix_Tgate
+Xswmatrix_Tgate_5 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[5] BUS[5]
++ swmatrix_Tgate
+Xswmatrix_Tgate_6 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[6] BUS[6]
++ swmatrix_Tgate
+Xswmatrix_Tgate_7 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[4] BUS[4]
++ swmatrix_Tgate
+Xswmatrix_Tgate_8 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[2] BUS[2]
++ swmatrix_Tgate
+Xswmatrix_Tgate_9 VSUBS swmatrix_Tgate_9/VDD pin ShiftReg_row_10_2$1_0/gc[1] BUS[1]
++ swmatrix_Tgate
 .ends
 
 .subckt gf180mcu_fd_sc_mcu9t5v0__and2_1 A1 A2 VDD VSS Z VNW VPW
@@ -136,14 +154,19 @@ X4 VSS A2 a_244_201# VPW nfet_05v0 ad=0.3894p pd=2.06u as=0.1056p ps=0.98u w=0.6
 X5 a_36_201# A1 VDD VNW pfet_05v0 ad=0.2132p pd=1.34u as=0.3608p ps=2.52u w=0.82u l=0.5u
 .ends
 
-.subckt En_clk_din Enable clk d_in data_in clock vdd vss
-Xgf180mcu_fd_sc_mcu9t5v0__and2_1_1 gf180mcu_fd_sc_mcu9t5v0__inv_1_1/ZN clk vdd vss
+.subckt gf180mcu_fd_sc_mcu9t5v0__inv_1$4 I VDD VSS ZN VNW VPW
+X0 ZN I VDD VNW pfet_05v0 ad=0.8052p pd=4.54u as=0.8052p ps=4.54u w=1.83u l=0.5u
+X1 ZN I VSS VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.5808p ps=3.52u w=1.32u l=0.6u
+.ends
+
+.subckt En_clk_din Enable clk data_in clock d_in vdd vss
+Xgf180mcu_fd_sc_mcu9t5v0__and2_1_1 gf180mcu_fd_sc_mcu9t5v0__and2_1_1/A1 clk vdd vss
 + clock vdd vss gf180mcu_fd_sc_mcu9t5v0__and2_1
-Xgf180mcu_fd_sc_mcu9t5v0__inv_1_0 Enable vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN
-+ vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1
-Xgf180mcu_fd_sc_mcu9t5v0__inv_1_1 Enable vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1_1/ZN
-+ vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1
-Xgf180mcu_fd_sc_mcu9t5v0__and2_1_0 gf180mcu_fd_sc_mcu9t5v0__inv_1_0/ZN d_in vdd vss
+Xgf180mcu_fd_sc_mcu9t5v0__inv_1$4_0 Enable vdd vss gf180mcu_fd_sc_mcu9t5v0__and2_1_0/A1
++ vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1$4
+Xgf180mcu_fd_sc_mcu9t5v0__inv_1$4_1 Enable vdd vss gf180mcu_fd_sc_mcu9t5v0__and2_1_1/A1
++ vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1$4
+Xgf180mcu_fd_sc_mcu9t5v0__and2_1_0 gf180mcu_fd_sc_mcu9t5v0__and2_1_0/A1 d_in vdd vss
 + data_in vdd vss gf180mcu_fd_sc_mcu9t5v0__and2_1
 .ends
 
@@ -159,7 +182,7 @@ X0 ZN I VDD VNW pfet_05v0 ad=0.8052p pd=4.54u as=0.8052p ps=4.54u w=1.83u l=0.5u
 X1 ZN I VSS VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.5808p ps=3.52u w=1.32u l=0.6u
 .ends
 
-.subckt NO_ClkGen vdd clk phi_2 phi_1 vss
+.subckt NO_ClkGen clk phi_2 phi_1 vdd vss
 Xgf180mcu_fd_sc_mcu9t5v0__nand2_1$2_1 gf180mcu_fd_sc_mcu9t5v0__inv_1$3_5/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1$3_16/ZN
 + vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1$3_11/I vdd vss gf180mcu_fd_sc_mcu9t5v0__nand2_1$2
 Xgf180mcu_fd_sc_mcu9t5v0__nand2_1$2_0 gf180mcu_fd_sc_mcu9t5v0__inv_1$3_13/ZN gf180mcu_fd_sc_mcu9t5v0__inv_1$3_16/I
@@ -202,58 +225,69 @@ Xgf180mcu_fd_sc_mcu9t5v0__inv_1$3_17 clk vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1$
 + vdd vss gf180mcu_fd_sc_mcu9t5v0__inv_1$3
 .ends
 
-.subckt swmatrix_12_by_10 vss vdd PIN[2] PIN[3] PIN[4] PIN[5] PIN[6] PIN[7] PIN[8]
-+ PIN[9] PIN[10] PIN[11] PIN[1] d_in Enable clk
-Xswmatrix_row_10_8 PIN[9] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_8/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_9/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_9 PIN[10] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_9/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_9/d_out swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-XEn_clk_din_0 Enable clk d_in En_clk_din_0/data_in NO_ClkGen_0/clk vdd vss En_clk_din
-XNO_ClkGen_0 vdd NO_ClkGen_0/clk NO_ClkGen_0/phi_2 NO_ClkGen_0/phi_1 vss NO_ClkGen
-Xswmatrix_row_10_10 PIN[11] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_9/d_out
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_11/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_11 swmatrix_row_10_11/pin swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5]
-+ swmatrix_row_10_9/BUS[6] swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9]
-+ swmatrix_row_10_9/BUS[10] Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3]
-+ NO_ClkGen_0/phi_2 swmatrix_row_10_11/D_in NO_ClkGen_0/phi_1 swmatrix_row_10_11/d_out
-+ swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_0 PIN[1] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 En_clk_din_0/data_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_1/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_1 PIN[2] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_1/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_2/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_2 PIN[3] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_2/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_3/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_3 PIN[4] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_3/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_4/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_4 PIN[5] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_4/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_5/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_5 PIN[6] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_5/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_6/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_6 PIN[7] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_6/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_7/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
-Xswmatrix_row_10_7 PIN[8] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6]
-+ swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8] swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10]
-+ Enable swmatrix_row_10_9/BUS[4] swmatrix_row_10_9/BUS[3] NO_ClkGen_0/phi_2 swmatrix_row_10_7/D_in
-+ NO_ClkGen_0/phi_1 swmatrix_row_10_8/D_in swmatrix_row_10_9/BUS[1] vss vdd swmatrix_row_10
+.subckt swmatrix_12_by_10 VSS VDD PIN[12] PIN[2] PIN[3] PIN[4] PIN[5] PIN[6] PIN[7]
++ PIN[8] PIN[9] PIN[10] PIN[11] PIN[1] Enable clk d_in BUS[6] BUS[1] BUS[2] BUS[3]
++ BUS[4] BUS[5] BUS[7] BUS[8] BUS[9] BUS[10]
+Xswmatrix_row_10_8 PIN[9] swmatrix_row_10_8/BUS[1] swmatrix_row_10_8/BUS[2] swmatrix_row_10_8/BUS[3]
++ swmatrix_row_10_8/BUS[5] swmatrix_row_10_8/BUS[6] swmatrix_row_10_8/BUS[7] swmatrix_row_10_8/BUS[8]
++ swmatrix_row_10_8/BUS[9] swmatrix_row_10_8/BUS[10] swmatrix_row_10_8/d_out swmatrix_row_10_8/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_8/BUS[4] VDD swmatrix_row_10_7/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_9/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_8/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_9 PIN[10] swmatrix_row_10_9/BUS[1] swmatrix_row_10_9/BUS[2] swmatrix_row_10_9/BUS[3]
++ swmatrix_row_10_9/BUS[5] swmatrix_row_10_9/BUS[6] swmatrix_row_10_9/BUS[7] swmatrix_row_10_9/BUS[8]
++ swmatrix_row_10_9/BUS[9] swmatrix_row_10_9/BUS[10] swmatrix_row_10_9/d_out swmatrix_row_10_9/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_9/BUS[4] VDD swmatrix_row_10_8/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_9/ShiftReg_row_10_2$1_0/PHI_2
++ VSS swmatrix_row_10_9/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+XEn_clk_din_0 Enable clk En_clk_din_0/data_in NO_ClkGen_0/clk d_in VDD VSS En_clk_din
+XNO_ClkGen_0 NO_ClkGen_0/clk NO_ClkGen_0/phi_2 NO_ClkGen_0/phi_1 VDD VSS NO_ClkGen
+Xswmatrix_row_10_10 PIN[11] swmatrix_row_10_10/BUS[1] swmatrix_row_10_10/BUS[2] swmatrix_row_10_10/BUS[3]
++ swmatrix_row_10_10/BUS[5] swmatrix_row_10_10/BUS[6] swmatrix_row_10_10/BUS[7] swmatrix_row_10_10/BUS[8]
++ swmatrix_row_10_10/BUS[9] swmatrix_row_10_10/BUS[10] swmatrix_row_10_10/d_out swmatrix_row_10_10/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_10/BUS[4] VDD swmatrix_row_10_9/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_11/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_9/ShiftReg_row_10_2$1_0/PHI_2 swmatrix_row_10
+Xswmatrix_row_10_11 PIN[12] BUS[1] BUS[2] BUS[3] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] swmatrix_row_10_11/d_out swmatrix_row_10_11/ShiftReg_row_10_2$1_0/EN BUS[4]
++ VDD swmatrix_row_10_10/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_11/ShiftReg_row_10_2$1_0/PHI_2
++ VSS swmatrix_row_10_11/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_0 PIN[1] swmatrix_row_10_0/BUS[1] swmatrix_row_10_0/BUS[2] swmatrix_row_10_0/BUS[3]
++ swmatrix_row_10_0/BUS[5] swmatrix_row_10_0/BUS[6] swmatrix_row_10_0/BUS[7] swmatrix_row_10_0/BUS[8]
++ swmatrix_row_10_0/BUS[9] swmatrix_row_10_0/BUS[10] swmatrix_row_10_0/d_out Enable
++ swmatrix_row_10_0/BUS[4] VDD En_clk_din_0/data_in NO_ClkGen_0/phi_2 VSS NO_ClkGen_0/phi_1
++ swmatrix_row_10
+Xswmatrix_row_10_1 PIN[2] swmatrix_row_10_1/BUS[1] swmatrix_row_10_1/BUS[2] swmatrix_row_10_1/BUS[3]
++ swmatrix_row_10_1/BUS[5] swmatrix_row_10_1/BUS[6] swmatrix_row_10_1/BUS[7] swmatrix_row_10_1/BUS[8]
++ swmatrix_row_10_1/BUS[9] swmatrix_row_10_1/BUS[10] swmatrix_row_10_1/d_out swmatrix_row_10_1/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_1/BUS[4] VDD Enable swmatrix_row_10_2/ShiftReg_row_10_2$1_0/PHI_1
++ VSS NO_ClkGen_0/phi_2 swmatrix_row_10
+Xswmatrix_row_10_2 PIN[3] swmatrix_row_10_2/BUS[1] swmatrix_row_10_2/BUS[2] swmatrix_row_10_2/BUS[3]
++ swmatrix_row_10_2/BUS[5] swmatrix_row_10_2/BUS[6] swmatrix_row_10_2/BUS[7] swmatrix_row_10_2/BUS[8]
++ swmatrix_row_10_2/BUS[9] swmatrix_row_10_2/BUS[10] swmatrix_row_10_2/d_out swmatrix_row_10_2/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_2/BUS[4] VDD swmatrix_row_10_1/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_3/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_2/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_3 PIN[4] swmatrix_row_10_3/BUS[1] swmatrix_row_10_3/BUS[2] swmatrix_row_10_3/BUS[3]
++ swmatrix_row_10_3/BUS[5] swmatrix_row_10_3/BUS[6] swmatrix_row_10_3/BUS[7] swmatrix_row_10_3/BUS[8]
++ swmatrix_row_10_3/BUS[9] swmatrix_row_10_3/BUS[10] swmatrix_row_10_3/d_out swmatrix_row_10_3/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_3/BUS[4] VDD swmatrix_row_10_2/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_4/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_3/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_4 PIN[5] swmatrix_row_10_4/BUS[1] swmatrix_row_10_4/BUS[2] swmatrix_row_10_4/BUS[3]
++ swmatrix_row_10_4/BUS[5] swmatrix_row_10_4/BUS[6] swmatrix_row_10_4/BUS[7] swmatrix_row_10_4/BUS[8]
++ swmatrix_row_10_4/BUS[9] swmatrix_row_10_4/BUS[10] swmatrix_row_10_4/d_out swmatrix_row_10_4/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_4/BUS[4] VDD swmatrix_row_10_3/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_5/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_4/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_5 PIN[6] swmatrix_row_10_5/BUS[1] swmatrix_row_10_5/BUS[2] swmatrix_row_10_5/BUS[3]
++ swmatrix_row_10_5/BUS[5] swmatrix_row_10_5/BUS[6] swmatrix_row_10_5/BUS[7] swmatrix_row_10_5/BUS[8]
++ swmatrix_row_10_5/BUS[9] swmatrix_row_10_5/BUS[10] swmatrix_row_10_5/d_out swmatrix_row_10_5/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_5/BUS[4] VDD swmatrix_row_10_4/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_6/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_5/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_6 PIN[7] swmatrix_row_10_6/BUS[1] swmatrix_row_10_6/BUS[2] swmatrix_row_10_6/BUS[3]
++ swmatrix_row_10_6/BUS[5] swmatrix_row_10_6/BUS[6] swmatrix_row_10_6/BUS[7] swmatrix_row_10_6/BUS[8]
++ swmatrix_row_10_6/BUS[9] swmatrix_row_10_6/BUS[10] swmatrix_row_10_6/d_out swmatrix_row_10_6/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_6/BUS[4] VDD swmatrix_row_10_5/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_7/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_6/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
+Xswmatrix_row_10_7 PIN[8] swmatrix_row_10_7/BUS[1] swmatrix_row_10_7/BUS[2] swmatrix_row_10_7/BUS[3]
++ swmatrix_row_10_7/BUS[5] swmatrix_row_10_7/BUS[6] swmatrix_row_10_7/BUS[7] swmatrix_row_10_7/BUS[8]
++ swmatrix_row_10_7/BUS[9] swmatrix_row_10_7/BUS[10] swmatrix_row_10_7/d_out swmatrix_row_10_7/ShiftReg_row_10_2$1_0/EN
++ swmatrix_row_10_7/BUS[4] VDD swmatrix_row_10_6/ShiftReg_row_10_2$1_0/EN swmatrix_row_10_8/ShiftReg_row_10_2$1_0/PHI_1
++ VSS swmatrix_row_10_7/ShiftReg_row_10_2$1_0/PHI_1 swmatrix_row_10
 .ends
 

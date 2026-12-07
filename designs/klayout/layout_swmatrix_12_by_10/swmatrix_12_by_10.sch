@@ -10,7 +10,7 @@ of the first stage of the next row.} 20 122.5 0 0 0.3 0.3 {}
 T {This is a 24 by 10 Switch Matrix (for now)
 - the BUSES are the columns
 - the PINS are the rows} 20 -157.5 0 0 0.3 0.3 {}
-N -130 -10 0 -10 {lab=Data_in,D_out_row[1:23]}
+N -130 -10 0 -10 {lab=Data_in,D_out_row[1:11]}
 N -170 30 0 30 {lab=phi_2}
 N -170 10 0 10 {lab=phi_1}
 N 300 10 360 10 {lab=BUS[1:10]}
@@ -25,7 +25,7 @@ C {iopin.sym} 540 50 0 0 {name=p1 lab=PIN[1:12]
 C {iopin.sym} 540 20 0 0 {name=p2 lab=BUS[1:10]
 
 }
-C {ShiftRegister_10Colum_1row_10TG/ShiftRegister_10Colum_1row_10TG.sym} 150 30 0 0 {name=xswmatrix_row[1:12]}
+C {designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10Colum_1row_10TG/ShiftRegister_10Colum_1row_10TG.sym} 150 30 0 0 {name=xswmatrix_row[1:12]}
 C {ipin.sym} -345 70 0 0 {name=p5 lab=D_in
 }
 C {lab_wire.sym} 360 -10 0 1 {name=p6 sig_type=std_logic lab=D_out_row[1:23],D_out}
@@ -44,7 +44,7 @@ C {ipin.sym} -345 90 0 0 {name=p13 lab=enable
 }
 C {lab_wire.sym} -391.25 355 0 0 {name=p14 sig_type=std_logic lab=enable}
 C {lab_pin.sym} -170 50 0 0 {name=p15 sig_type=std_logic lab=enable}
-C {NO_ClkGen/NO_ClkGen.sym} 150 225 0 0 {name=x1}
+C {designs/libs/switch_matrix_gf180mcu_9t5v0/NO_ClkGen/NO_ClkGen.sym} 150 225 0 0 {name=x1}
 C {lab_pin.sym} -170 30 0 0 {name=p3 sig_type=std_logic lab=phi_2}
 C {lab_pin.sym} -170 10 0 0 {name=p4 sig_type=std_logic lab=phi_1}
 C {lab_pin.sym} 300 235 0 1 {name=p16 sig_type=std_logic lab=phi_2}
@@ -58,6 +58,6 @@ C {lab_pin.sym} -141.25 385 0 1 {name=p23 sig_type=std_logic lab=clock}
 C {lab_pin.sym} -141.25 405 0 1 {name=p24 sig_type=std_logic lab=Data_in}
 C {lab_pin.sym} 0 265 2 1 {name=p25 sig_type=std_logic lab=VDDd}
 C {lab_pin.sym} 0 285 2 1 {name=p26 sig_type=std_logic lab=VSSd}
-C {En_clk_din/En_clk_din.sym} -241.25 395 0 0 {name=x4}
+C {designs/libs/switch_matrix_gf180mcu_9t5v0/En_clk_din/En_clk_din.sym} -241.25 395 0 0 {name=x4}
 C {lab_pin.sym} -391.25 415 2 1 {name=p20 sig_type=std_logic lab=VDDd}
 C {lab_pin.sym} -391.25 435 2 1 {name=p27 sig_type=std_logic lab=VSSd}
