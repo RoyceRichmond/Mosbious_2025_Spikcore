@@ -355,7 +355,6 @@ Flattening unmatched subcell ShiftReg_row_10_2$1 in circuit swmatrix_12_by_10 (0
 Flattening unmatched subcell ShiftRegister_10Colum_1row_10TG in circuit swmatrix_12_by_10 (1)(12 instances)
 Flattening unmatched subcell ShiftRegister_10colum_1row in circuit swmatrix_12_by_10 (1)(12 instances)
 
-Cell swmatrix_12_by_10 (1) disconnected node: D_out
 Subcircuit summary:
 Circuit 1: swmatrix_12_by_10               |Circuit 2: swmatrix_12_by_10               
 -------------------------------------------|-------------------------------------------
@@ -370,7 +369,7 @@ NET mismatches: Class fragments follow (with fanout counts):
 Circuit 1: swmatrix_12_by_10               |Circuit 2: swmatrix_12_by_10               
 
 ---------------------------------------------------------------------------------------
-Net: swmatrix_row_10_11/ShiftReg_row_10_2$ |Net: D_out_row[12]                         
+Net: swmatrix_row_10_11/ShiftReg_row_10_2$ |Net: D_out                                 
   DFF_2phase_1/EN = 10                     |  DFF_2phase_1/Q = 1                       
                                            |                                           
 Net: BUS[1]                                |Net: BUS[1]                                

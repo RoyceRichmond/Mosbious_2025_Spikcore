@@ -24,8 +24,8 @@ xswmatrix_row[10] D_out_row[10] D_out_row[9] phi_1 phi_2 enable BUS[1] BUS[2] BU
 + BUS[10] VDD PIN[10] VSS ShiftRegister_10Colum_1row_10TG
 xswmatrix_row[11] D_out_row[11] D_out_row[10] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
 + BUS[10] VDD PIN[11] VSS ShiftRegister_10Colum_1row_10TG
-xswmatrix_row[12] D_out_row[12] D_out_row[11] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
-+ BUS[10] VDD PIN[12] VSS ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[12] D_out D_out_row[11] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9] BUS[10]
++ VDD PIN[12] VSS ShiftRegister_10Colum_1row_10TG
 x1 phi_2 clock phi_1 VDD VSS NO_ClkGen
 x4 VDD VSS clk clock enable D_in Data_in En_clk_din
 .ENDS
