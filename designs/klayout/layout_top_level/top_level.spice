@@ -1,0 +1,274 @@
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron_arr_synapse_arr_swmatrix/AH_neuron_arr_synapse_arr_swmatrix.sch
+.SUBCKT AH_neuron_arr_synapse_arr_swmatrix I_in_AH_0 vout_AH_0 I_in_AH_1 vout_AH_1 I_in_AH_2 vout_AH_2 I_in_AH_3 vout_AH_3
++ I_in_AH_4 vout_AH_4 vbias_AH vdd vss v_in_synp_0 vout_synp_0 v_in_synp_1 vout_synp_1 v_in_synp_2 vout_synp_2 v_in_synp_3 vout_synp_3
++ v_in_synp_4 vout_synp_4 v_in_synp_5 vout_synp_5 vi ve D_in enable clk
+*.PININFO I_in_AH_0:B vout_AH_0:B I_in_AH_1:B vout_AH_1:B I_in_AH_2:B vout_AH_2:B I_in_AH_3:B vout_AH_3:B I_in_AH_4:B vout_AH_4:B
+*+ vbias_AH:B vdd:B vss:B v_in_synp_0:B vout_synp_0:B v_in_synp_1:B vout_synp_1:B v_in_synp_2:B vout_synp_2:B v_in_synp_3:B vout_synp_3:B
+*+ v_in_synp_4:B vout_synp_4:B v_in_synp_5:B vout_synp_5:B vi:B ve:B D_in:I enable:I clk:B
+x1 vbias_AH vout_AH_0 I_in_AH_0 vout_AH_1 I_in_AH_1 vout_AH_2 I_in_AH_2 I_in_AH_3 vout_AH_3 I_in_AH_4 vout_AH_4 vdd vss vi ve
++ vout_synp_0 v_in_synp_0 Q[0] vout_synp_1 v_in_synp_1 Q[1] v_in_synp_2 vout_synp_2 Q[2] vout_synp_3 v_in_synp_3 Q[3] v_in_synp_4 vout_synp_4
++ Q[4] vout_synp_5 v_in_synp_5 Q[5] AH_neuron_arr_synapse_arr
+x2 net1 Q[1] Q[2] Q[3] Q[4] Q[5] Q[6] Q[7] Q[8] Q[9] Q[10] gc[1] gc[2] gc[3] gc[4] gc[5] gc[6] gc[7] gc[8] gc[9] gc[10] net2 net3
++ enable vdd vss ShiftRegister_10colum_1row
+x3 net1 BUS1[1] BUS1[2] BUS1[3] BUS1[4] BUS1[5] BUS1[6] BUS1[7] BUS1[8] BUS1[9] BUS1[10] pin[1] pin[2] pin[3] pin[4] pin[5] pin[6]
++ pin[7] pin[8] pin[9] pin[10] pin[11] pin[12] pin[13] pin[14] pin[15] pin[16] pin[17] pin[18] pin[19] pin[20] pin[21] pin[22] pin[23]
++ pin[24] D_in vss enable vdd clk net2 net3 swmatrix_24_by_10_dchain
+.ENDS
+
+* expanding   symbol:  designs/libs/core_AH_neuron_arr_synapse_arr/AH_neuron_arr_synapse_arr.sym # of pins=33
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron_arr_synapse_arr/AH_neuron_arr_synapse_arr.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron_arr_synapse_arr/AH_neuron_arr_synapse_arr.sch
+.SUBCKT AH_neuron_arr_synapse_arr vbias_AH vout_AH_0 I_in_AH_0 vout_AH_1 I_in_AH_1 vout_AH_2 I_in_AH_2 I_in_AH_3 vout_AH_3
++ I_in_AH_4 vout_AH_4 vdd vss vi ve vout_synp_0 v_in_synp_0 v_ctrl_0 vout_synp_1 v_in_synp_1 v_ctrl_1 v_in_synp_2 vout_synp_2 v_ctrl_2
++ vout_synp_3 v_in_synp_3 v_ctrl_3 v_in_synp_4 vout_synp_4 v_ctrl_4 vout_synp_5 v_in_synp_5 v_ctrl_5
+*.PININFO I_in_AH_0:B vout_AH_0:B I_in_AH_1:B vout_AH_1:B I_in_AH_2:B vout_AH_2:B I_in_AH_3:B vout_AH_3:B I_in_AH_4:B vout_AH_4:B
+*+ vbias_AH:B vdd:B vss:B v_in_synp_0:B vout_synp_0:B v_in_synp_1:B vout_synp_1:B v_in_synp_2:B vout_synp_2:B v_in_synp_3:B vout_synp_3:B
+*+ v_in_synp_4:B vout_synp_4:B v_in_synp_5:B vout_synp_5:B v_ctrl_0:B v_ctrl_1:B v_ctrl_2:B v_ctrl_3:B v_ctrl_4:B v_ctrl_5:B vi:B ve:B
+x1 vdd vss vout_AH_0 I_in_AH_0 I_in_AH_1 vout_AH_1 I_in_AH_2 vout_AH_2 vout_AH_3 I_in_AH_3 vout_AH_4 I_in_AH_4 vbias_AH
++ AH_neuron_arr
+x2 vdd vss vi ve vout_synp_0 v_in_synp_0 v_ctrl_0 vout_synp_1 v_in_synp_1 v_ctrl_1 v_in_synp_2 vout_synp_2 v_ctrl_2 vout_synp_3
++ v_in_synp_3 v_ctrl_3 vout_synp_4 v_in_synp_4 v_ctrl_4 vout_synp_5 v_in_synp_5 v_ctrl_5 synapse_arr
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10colum_1row/ShiftRegister_10colum_1row.sym # of
+*+ pins=8
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10colum_1row/ShiftRegister_10colum_1row.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10colum_1row/ShiftRegister_10colum_1row.sch
+.SUBCKT ShiftRegister_10colum_1row D_in Q[1] Q[2] Q[3] Q[4] Q[5] Q[6] Q[7] Q[8] Q[9] Q[10] gc[1] gc[2] gc[3] gc[4] gc[5] gc[6]
++ gc[7] gc[8] gc[9] gc[10] PHI_1 PHI_2 EN VDDd VSSd
+*.PININFO PHI_1:I PHI_2:I D_in:I Q[1:10]:O VDDd:B VSSd:B EN:B gc[1:10]:B
+xFF[1] Q[1] D_in PHI_1 gc[1] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[2] Q[2] Q[1] PHI_1 gc[2] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[3] Q[3] Q[2] PHI_1 gc[3] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[4] Q[4] Q[3] PHI_1 gc[4] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[5] Q[5] Q[4] PHI_1 gc[5] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[6] Q[6] Q[5] PHI_1 gc[6] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[7] Q[7] Q[6] PHI_1 gc[7] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[8] Q[8] Q[7] PHI_1 gc[8] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[9] Q[9] Q[8] PHI_1 gc[9] PHI_2 EN VDDd VSSd DFF_2phase_1
+xFF[10] Q[10] Q[9] PHI_1 gc[10] PHI_2 EN VDDd VSSd DFF_2phase_1
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_24_10/swmatrix_24_by_10_dchain.sym # of pins=10
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_24_10/swmatrix_24_by_10_dchain.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_24_10/swmatrix_24_by_10_dchain.sch
+.SUBCKT swmatrix_24_by_10_dchain D_out BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9] BUS[10] PIN[1] PIN[2] PIN[3]
++ PIN[4] PIN[5] PIN[6] PIN[7] PIN[8] PIN[9] PIN[10] PIN[11] PIN[12] PIN[13] PIN[14] PIN[15] PIN[16] PIN[17] PIN[18] PIN[19] PIN[20]
++ PIN[21] PIN[22] PIN[23] PIN[24] D_in VDDd enable VSSd clk phi_1 phi_2
+*.PININFO PIN[1:24]:B BUS[1:10]:B D_in:I D_out:O VDDd:B VSSd:B enable:I clk:B phi_2:B phi_1:B
+xswmatrix_row[1] D_out_row[1] Data_in phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9] BUS[10]
++ VDDd PIN[1] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[2] D_out_row[2] D_out_row[1] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[2] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[3] D_out_row[3] D_out_row[2] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[3] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[4] D_out_row[4] D_out_row[3] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[4] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[5] D_out_row[5] D_out_row[4] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[5] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[6] D_out_row[6] D_out_row[5] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[6] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[7] D_out_row[7] D_out_row[6] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[7] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[8] D_out_row[8] D_out_row[7] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[8] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[9] D_out_row[9] D_out_row[8] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[9] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[10] D_out_row[10] D_out_row[9] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[10] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[11] D_out_row[11] D_out_row[10] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[11] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[12] D_out_row[12] D_out_row[11] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[12] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[13] D_out_row[13] D_out_row[12] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[13] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[14] D_out_row[14] D_out_row[13] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[14] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[15] D_out_row[15] D_out_row[14] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[15] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[16] D_out_row[16] D_out_row[15] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[16] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[17] D_out_row[17] D_out_row[16] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[17] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[18] D_out_row[18] D_out_row[17] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[18] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[19] D_out_row[19] D_out_row[18] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[19] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[20] D_out_row[20] D_out_row[19] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[20] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[21] D_out_row[21] D_out_row[20] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[21] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[22] D_out_row[22] D_out_row[21] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[22] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[23] D_out_row[23] D_out_row[22] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9]
++ BUS[10] VDDd PIN[23] VSSd ShiftRegister_10Colum_1row_10TG
+xswmatrix_row[24] D_out D_out_row[23] phi_1 phi_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8] BUS[9] BUS[10]
++ VDDd PIN[24] VSSd ShiftRegister_10Colum_1row_10TG
+x1 phi_2 clock phi_1 VDDd VSSd NO_ClkGen
+x4 VDDd VSSd clk clock enable D_in Data_in En_clk_din
+.ENDS
+
+
+* expanding   symbol:  designs/libs/core_AH_neuron_arr/AH_neuron_arr.sym # of pins=13
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron_arr/AH_neuron_arr.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron_arr/AH_neuron_arr.sch
+.SUBCKT AH_neuron_arr vdd vss vout_0 I_in_0 I_in_1 vout_1 I_in_2 vout_2 vout_3 I_in_3 vout_4 I_in_4 vbias
+*.PININFO vdd:B vss:B I_in_0:B vout_0:B I_in_1:B vout_1:B I_in_2:B vout_2:B I_in_3:B vout_3:B I_in_4:B vout_4:B vbias:B
+x3 vdd I_in_3 vout_3 vss vbias AH_neuron
+x0 vdd I_in_0 vout_0 vss vbias AH_neuron
+x1 vdd I_in_1 vout_1 vss vbias AH_neuron
+x4 vdd I_in_4 vout_4 vss vbias AH_neuron
+x2 vdd I_in_2 vout_2 vss vbias AH_neuron
+.ENDS
+
+
+* expanding   symbol:  designs/libs/core_synapse_arr/synapse_arr.sym # of pins=22
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_synapse_arr/synapse_arr.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_synapse_arr/synapse_arr.sch
+.SUBCKT synapse_arr vdd vss vi ve vout_0 v_in_0 v_ctrl_0 vout_1 v_in_1 v_ctrl_1 v_in_2 vout_2 v_ctrl_2 vout_3 v_in_3 v_ctrl_3
++ vout_4 v_in_4 v_ctrl_4 vout_5 v_in_5 v_ctrl_5
+*.PININFO vdd:B vss:B v_in_0:B vout_0:B v_in_1:B vout_1:B v_in_2:B vout_2:B v_in_3:B vout_3:B v_in_4:B vout_4:B vi:B ve:B v_in_5:B
+*+ vout_5:B v_ctrl_0:B v_ctrl_1:B v_ctrl_2:B v_ctrl_3:B v_ctrl_4:B v_ctrl_5:B
+x0 vdd v_in_0 ve v_ctrl_0 vout_0 vi vss synapse
+x1 vdd v_in_1 ve v_ctrl_1 vout_1 vi vss synapse
+x2 vdd v_in_2 ve v_ctrl_2 vout_2 vi vss synapse
+x3 vdd v_in_3 ve v_ctrl_3 vout_3 vi vss synapse
+x4 vdd v_in_4 ve v_ctrl_4 vout_4 vi vss synapse
+x5 vdd v_in_5 ve v_ctrl_5 vout_5 vi vss synapse
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/DFF_2phase_1/DFF_2phase_1.sym # of pins=8
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/DFF_2phase_1/DFF_2phase_1.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/DFF_2phase_1/DFF_2phase_1.sch
+.SUBCKT DFF_2phase_1 Q D PHI_1 gated_control PHI_2 EN VDDd VSSd
+*.PININFO D:I PHI_1:I PHI_2:I Q:O VDDd:B VSSd:B gated_control:O EN:I
+xmain D PHI_1 out_m VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__latq_1
+* noconn VSSd
+* noconn VDDd
+x1 net1 gated_control VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x2 EN Q net1 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__and2_1
+xmain1 out_m PHI_2 Q VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__latq_1
+.ENDS
+
+
+* expanding   symbol:
+*+  designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10Colum_1row_10TG/ShiftRegister_10Colum_1row_10TG.sym # of pins=9
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10Colum_1row_10TG/ShiftRegister_10Colum_1row_10TG.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/ShiftRegister_10Colum_1row_10TG/ShiftRegister_10Colum_1row_10TG.sch
+.SUBCKT ShiftRegister_10Colum_1row_10TG D_out D_in PHI_1 PHI_2 enable BUS[1] BUS[2] BUS[3] BUS[4] BUS[5] BUS[6] BUS[7] BUS[8]
++ BUS[9] BUS[10] VDDd pin VSSd
+*.PININFO pin:B PHI_2:I PHI_1:I BUS[1:10]:B D_in:I D_out:O VDDd:B VSSd:B enable:I
+xSR D_in Q[1] Q[2] Q[3] Q[4] Q[5] Q[6] Q[7] Q[8] Q[9] D_out gc[1] gc[2] gc[3] gc[4] gc[5] gc[6] gc[7] gc[8] gc[9] gc[10] PHI_1
++ PHI_2 enable VDDd VSSd ShiftRegister_10colum_1row
+xTgates[1] gc[1] BUS[1] pin VSSd VDDd swmatrix_Tgate
+xTgates[2] gc[2] BUS[2] pin VSSd VDDd swmatrix_Tgate
+xTgates[3] gc[3] BUS[3] pin VSSd VDDd swmatrix_Tgate
+xTgates[4] gc[4] BUS[4] pin VSSd VDDd swmatrix_Tgate
+xTgates[5] gc[5] BUS[5] pin VSSd VDDd swmatrix_Tgate
+xTgates[6] gc[6] BUS[6] pin VSSd VDDd swmatrix_Tgate
+xTgates[7] gc[7] BUS[7] pin VSSd VDDd swmatrix_Tgate
+xTgates[8] gc[8] BUS[8] pin VSSd VDDd swmatrix_Tgate
+xTgates[9] gc[9] BUS[9] pin VSSd VDDd swmatrix_Tgate
+xTgates[10] gc[10] BUS[10] pin VSSd VDDd swmatrix_Tgate
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/NO_ClkGen/NO_ClkGen.sym # of pins=5
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/NO_ClkGen/NO_ClkGen.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/NO_ClkGen/NO_ClkGen.sch
+.SUBCKT NO_ClkGen PHI_2 CLK PHI_1 VDDd VSSd
+*.PININFO CLK:I PHI_2:O PHI_1:O VDDd:B VSSd:B
+x1 CLKB OUT_bot_d OUT_top VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__nand2_1
+x2 OUT_top_d CLKbuf OUT_bot VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__nand2_1
+x3 OUT_top PHI_2 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x4 PHI_2 net5 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x5 net3 net2 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x6 OUT_bot PHI_1 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x7 PHI_1 net6 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x8 net4 net1 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x9 CLKB CLKbuf VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x10 CLK CLKB VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x11 net5 net3 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x12 net6 net4 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x13 net2 net7 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x15 net1 net8 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x17 net7 net9 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x18 net8 net12 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x14 net9 net10 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x16 net12 net11 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x19 net10 OUT_top_d VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x20 net11 OUT_bot_d VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+* noconn VDDd
+* noconn VSSd
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/En_clk_din/En_clk_din.sym # of pins=7
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/En_clk_din/En_clk_din.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/En_clk_din/En_clk_din.sch
+.SUBCKT En_clk_din VDDd VSSd clk clock enable D_in Data_in
+*.PININFO D_in:I enable:I clk:B VDDd:B VSSd:B clock:O Data_in:O
+x6 net1 D_in Data_in VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__and2_1
+x15 enable net1 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+x2 net2 clk clock VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__and2_1
+x3 enable net2 VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+* noconn VSSd
+* noconn VDDd
+.ENDS
+
+
+* expanding   symbol:  designs/libs/core_AH_neuron/AH_neuron.sym # of pins=5
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron/AH_neuron.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_AH_neuron/AH_neuron.sch
+.SUBCKT AH_neuron vdd Current_in vout vss v_bias
+*.PININFO vdd:B vss:B Current_in:B vout:B v_bias:B
+M5 vout net1 vdd vdd pfet_03v3 L=1.4u W=0.84u nf=1 m=1
+M1 net1 Current_in vdd vdd pfet_03v3 L=0.56u W=0.44u nf=1 m=1
+M2 vout net1 vss vss nfet_03v3 L=0.78u W=0.42u nf=1 m=1
+M3 net1 Current_in vss vss nfet_03v3 L=0.56u W=0.44u nf=1 m=1
+M4 net2 vout vss vss nfet_03v3 L=1.68u W=0.42u nf=1 m=1
+XC3 vout Current_in cap_mim_2f0fF c_width=6e-6 c_length=5e-6 m=1
+M6 Current_in v_bias net2 vss nfet_03v3 L=5.6u W=0.42u nf=1 m=1
+.ENDS
+
+
+* expanding   symbol:  designs/libs/core_synapse/synapse.sym # of pins=7
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_synapse/synapse.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/core_synapse/synapse.sch
+.SUBCKT synapse vdd v_in ve v_ctrl v_out vi vss
+*.PININFO v_out:B v_ctrl:B ve:B vi:B v_in:B vdd:B vss:B
+M5 net2 net2 vdd vdd pfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M1 net1 v_in vdd vdd pfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M3 net1 v_in vss vss nfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M4 net2 v_in net3 vss nfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M6 net3 ve vss vss nfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M7 net5 vi vdd vdd pfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M8 net4 net1 net5 vdd pfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M9 net4 net4 vss vss nfet_03v3 L=0.28u W=0.42u nf=1 m=1
+M2 net7 net2 vdd vdd pfet_03v3 L=0.28u W=2.8u nf=1 m=1
+M10 v_out v_ctrl net7 vdd pfet_03v3 L=0.28u W=2.8u nf=1 m=1
+M11 v_out v_ctrl net6 vss nfet_03v3 L=0.28u W=2u nf=1 m=1
+M12 net6 net4 vss vss nfet_03v3 L=0.28u W=1u nf=1 m=1
+.ENDS
+
+
+* expanding   symbol:  designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_Tgate/swmatrix_Tgate.sym # of pins=5
+** sym_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_Tgate/swmatrix_Tgate.sym
+** sch_path: /foss/designs/Mosbious_2025_Spikcore/designs/libs/switch_matrix_gf180mcu_9t5v0/swmatrix_Tgate/swmatrix_Tgate.sch
+.SUBCKT swmatrix_Tgate gated_control T2 T1 VSSd VDDd
+*.PININFO T1:B T2:B VDDd:B VSSd:B gated_control:I
+M1 T1 gated_control T2 VSSd nfet_03v3 L=0.28u W=24u nf=6 m=1
+M2 T1 gated_controlb T2 VDDd pfet_03v3 L=0.28u W=68u nf=6 m=1
+**** begin user architecture code
+
+
+.param mn_w=24u
+.param mp_w=72u
+
+**** end user architecture code
+x1 gated_control gated_controlb VDDd VDDd VSSd VSSd gf180mcu_fd_sc_mcu7t5v0__inv_1
+.ENDS
+
