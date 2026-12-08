@@ -452,7 +452,6 @@ Making another compare attempt.
 Subcircuit summary:
 Circuit 1: top_level                       |Circuit 2: top_level                       
 -------------------------------------------|-------------------------------------------
-synapse (6)                                |synapse (6)                                
 nfet_05v0 (4000)                           |nfet_06v0 (4000)                           
 pfet_05v0 (4000)                           |pfet_06v0 (4000)                           
 gf180mcu_fd_sc_mcu9t5v0__nand2_1 (250)     |gf180mcu_fd_sc_mcu9t5v0__nand2_1 (250)     
@@ -460,6 +459,7 @@ gf180mcu_fd_sc_mcu9t5v0__inv_1 (250)       |gf180mcu_fd_sc_mcu9t5v0__inv_1 (250)
 swmatrix_Tgate (240)                       |swmatrix_Tgate (240)                       
 En_clk_din (1)                             |En_clk_din (1)                             
 NO_ClkGen (1)                              |NO_ClkGen (1)                              
+synapse (6)                                |synapse (6)                                
 AH_neuron (5)                              |AH_neuron (5)                              
 Number of devices: 8753                    |Number of devices: 8753                    
 Number of nets: 5046                       |Number of nets: 5046                       
@@ -469,12 +469,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: top_level                       |Circuit 2: top_level                       
 -------------------------------------------|-------------------------------------------
+vi                                         |vi                                         
+ve                                         |ve                                         
+vdd                                        |vdd                                        
+vss                                        |vss                                        
 enable                                     |enable                                     
 D_in                                       |D_in                                       
 clk                                        |clk                                        
-vbias_AH                                   |vbias_AH                                   
-vdd                                        |vdd                                        
-vss                                        |vss                                        
 I_in_AH_4                                  |I_in_AH_4                                  
 I_in_AH_1                                  |I_in_AH_1                                  
 I_in_AH_2                                  |I_in_AH_2                                  
@@ -497,8 +498,7 @@ v_in_synp_2                                |v_in_synp_2
 v_in_synp_3                                |v_in_synp_3                                
 v_in_synp_4                                |v_in_synp_4                                
 v_in_synp_5                                |v_in_synp_5                                
-vi                                         |vi                                         
-ve                                         |ve                                         
+vbias_AH                                   |vbias_AH                                   
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes top_level and top_level are equivalent.
