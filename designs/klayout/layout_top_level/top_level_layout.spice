@@ -1,124 +1,50 @@
 * NGSPICE file created from top_level.ext - technology: gf180mcuD
 
-.subckt pfet$2 a_150_0# a_38_n60# a_n92_0# w_n230_n138#
-X0 a_150_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.286p pd=2.18u as=0.286p ps=2.18u w=0.44u l=0.56u
+.subckt pfet$23$1 a_28_n136# w_n232_n142# a_94_0# a_n92_n2#
+X0 a_94_0# a_28_n136# a_n92_n2# w_n232_n142# pfet_03v3 ad=0.2822p pd=2.18u as=0.2822p ps=2.18u w=0.42u l=0.28u
 .ends
 
-.subckt pfet$1$1 a_38_n60# a_n92_0# a_318_0# w_n230_n138#
-X0 a_318_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.546p pd=2.98u as=0.546p ps=2.98u w=0.84u l=1.4u
+.subckt nfet$37$1 a_n84_n2# dw_n710_n726# a_30_n132# a_94_0# w_n710_n726#
+X0 a_94_0# a_30_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.28u
 .ends
 
-.subckt nfet$3$1 a_1158_0# a_n84_n2# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_1158_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=5.6u
+.subckt nfet$36$1 dw_n710_n726# a_30_n132# a_n84_0# a_94_0# w_n710_n726#
+X0 a_94_0# a_30_n132# a_n84_0# w_n710_n726# nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
 .ends
 
-.subckt nfet$2$1 a_n84_n2# a_194_0# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_194_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.78u
+.subckt pfet$22$1 a_28_144# w_n232_n142# a_94_0# a_n92_n2#
+X0 a_94_0# a_28_144# a_n92_n2# w_n232_n142# pfet_03v3 ad=0.2822p pd=2.18u as=0.2822p ps=2.18u w=0.42u l=0.28u
 .ends
 
-.subckt cap_mim$1 m4_n120_n120# m4_0_0#
-X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=6u c_length=5u
+.subckt nfet$39$1 a_n84_n2# dw_n710_n652# a_94_0# a_30_144# w_n710_n652#
+X0 a_94_0# a_30_144# a_n84_n2# w_n710_n652# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.28u
 .ends
 
-.subckt nfet$4 a_150_0# dw_n710_n726# a_n84_0# a_38_n132# w_n710_n726#
-X0 a_150_0# a_38_n132# a_n84_0# w_n710_n726# nfet_03v3 ad=0.2684p pd=2.1u as=0.2684p ps=2.1u w=0.44u l=0.56u
+.subckt pfet$21$1 a_28_n136# a_n92_0# a_94_0# w_n230_n138#
+X0 a_94_0# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=1.82p pd=6.9u as=1.82p ps=6.9u w=2.8u l=0.28u
 .ends
 
-.subckt nfet$1$1 a_n84_n2# a_374_0# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_374_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=1.68u
+.subckt nfet$38$1 dw_n710_n652# a_30_260# a_n84_0# a_94_0# w_n710_n652#
+X0 a_94_0# a_30_260# a_n84_0# w_n710_n652# nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 .ends
 
-.subckt AH_neuron$7 v_bias vss vout m1_335_n170# vdd nfet$4_0/dw_n710_n726# Current_in
-+ m2_381_1901#
-Xpfet$2_0 vdd Current_in m2_381_1901# vdd pfet$2
-Xpfet$1$1_0 m2_381_1901# vout vdd vdd pfet$1$1
-Xnfet$3$1_0 m1_335_n170# Current_in nfet$4_0/dw_n710_n726# v_bias vss nfet$3$1
-Xnfet$2$1_0 vout vss nfet$4_0/dw_n710_n726# m2_381_1901# vss nfet$2$1
-Xcap_mim$1_0 Current_in vout cap_mim$1
-Xnfet$4_0 vss nfet$4_0/dw_n710_n726# m2_381_1901# Current_in vss nfet$4
-Xnfet$1$1_0 m1_335_n170# vss nfet$4_0/dw_n710_n726# vout vss nfet$1$1
+.subckt pfet$20$1 a_28_620# a_n92_0# a_94_0# w_n230_n138#
+X0 a_94_0# a_28_620# a_n92_0# w_n230_n138# pfet_03v3 ad=1.82p pd=6.9u as=1.82p ps=6.9u w=2.8u l=0.28u
 .ends
 
-.subckt pfet a_150_0# a_38_n60# a_n92_0# w_n230_n138#
-X0 a_150_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.286p pd=2.18u as=0.286p ps=2.18u w=0.44u l=0.56u
-.ends
-
-.subckt cap_mim m4_n120_n120# m4_0_0#
-X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=6u c_length=5u
-.ends
-
-.subckt nfet$3 a_1158_0# a_n84_n2# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_1158_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=5.6u
-.ends
-
-.subckt nfet$1 a_n84_n2# a_374_0# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_374_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=1.68u
-.ends
-
-.subckt nfet a_150_0# dw_n710_n726# a_n84_0# a_38_n132# w_n710_n726#
-X0 a_150_0# a_38_n132# a_n84_0# w_n710_n726# nfet_03v3 ad=0.2684p pd=2.1u as=0.2684p ps=2.1u w=0.44u l=0.56u
-.ends
-
-.subckt pfet$1 a_38_n60# a_n92_0# a_318_0# w_n230_n138#
-X0 a_318_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.546p pd=2.98u as=0.546p ps=2.98u w=0.84u l=1.4u
-.ends
-
-.subckt nfet$2 a_n84_n2# a_194_0# dw_n710_n726# a_38_n132# w_n710_n726#
-X0 a_194_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.78u
-.ends
-
-.subckt AH_neuron$5 Current_in v_bias m1_335_n170# nfet_0/dw_n710_n726# vdd vss vout
-+ m2_381_1901#
-Xpfet_0 vdd Current_in m2_381_1901# vdd pfet
-Xcap_mim_0 Current_in vout cap_mim
-Xnfet$3_0 m1_335_n170# Current_in nfet_0/dw_n710_n726# v_bias vss nfet$3
-Xnfet$1_0 m1_335_n170# vss nfet_0/dw_n710_n726# vout vss nfet$1
-Xnfet_0 vss nfet_0/dw_n710_n726# m2_381_1901# Current_in vss nfet
-Xpfet$1_0 m2_381_1901# vout vdd vdd pfet$1
-Xnfet$2_0 vout vss nfet_0/dw_n710_n726# m2_381_1901# vss nfet$2
-.ends
-
-.subckt AH_neuron$3 v_bias nfet_0/dw_n710_n726# vdd vss m1_335_n170# m2_381_1901#
-+ vout Current_in
-Xpfet_0 vdd Current_in m2_381_1901# vdd pfet
-Xcap_mim_0 Current_in vout cap_mim
-Xnfet$3_0 m1_335_n170# Current_in nfet_0/dw_n710_n726# v_bias vss nfet$3
-Xnfet$1_0 m1_335_n170# vss nfet_0/dw_n710_n726# vout vss nfet$1
-Xnfet_0 vss nfet_0/dw_n710_n726# m2_381_1901# Current_in vss nfet
-Xpfet$1_0 m2_381_1901# vout vdd vdd pfet$1
-Xnfet$2_0 vout vss nfet_0/dw_n710_n726# m2_381_1901# vss nfet$2
-.ends
-
-.subckt AH_neuron$6 vdd Current_in v_bias vout vss
-Xpfet_0 vdd Current_in m2_381_1901# vdd pfet
-Xcap_mim_0 Current_in vout cap_mim
-Xnfet$3_0 m1_335_n170# Current_in nfet_0/dw_n710_n726# v_bias vss nfet$3
-Xnfet$1_0 m1_335_n170# vss nfet_0/dw_n710_n726# vout vss nfet$1
-Xnfet_0 vss nfet_0/dw_n710_n726# m2_381_1901# Current_in vss nfet
-Xpfet$1_0 m2_381_1901# vout vdd vdd pfet$1
-Xnfet$2_0 vout vss nfet_0/dw_n710_n726# m2_381_1901# vss nfet$2
-.ends
-
-.subckt AH_neuron$4 v_bias nfet_0/dw_n710_n726# vdd vss m1_335_n170# vout m2_381_1901#
-+ Current_in
-Xpfet_0 vdd Current_in m2_381_1901# vdd pfet
-Xcap_mim_0 Current_in vout cap_mim
-Xnfet$3_0 m1_335_n170# Current_in nfet_0/dw_n710_n726# v_bias vss nfet$3
-Xnfet$1_0 m1_335_n170# vss nfet_0/dw_n710_n726# vout vss nfet$1
-Xnfet_0 vss nfet_0/dw_n710_n726# m2_381_1901# Current_in vss nfet
-Xpfet$1_0 m2_381_1901# vout vdd vdd pfet$1
-Xnfet$2_0 vout vss nfet_0/dw_n710_n726# m2_381_1901# vss nfet$2
-.ends
-
-.subckt AH_neuron$2 v_bias nfet_0/dw_n710_n726# vdd vss m1_335_n170# Current_in m2_381_1901#
-+ vout
-Xpfet_0 vdd Current_in m2_381_1901# vdd pfet
-Xcap_mim_0 Current_in vout cap_mim
-Xnfet$3_0 m1_335_n170# Current_in nfet_0/dw_n710_n726# v_bias vss nfet$3
-Xnfet$1_0 m1_335_n170# vss nfet_0/dw_n710_n726# vout vss nfet$1
-Xnfet_0 vss nfet_0/dw_n710_n726# m2_381_1901# Current_in vss nfet
-Xpfet$1_0 m2_381_1901# vout vdd vdd pfet$1
-Xnfet$2_0 vout vss nfet_0/dw_n710_n726# m2_381_1901# vss nfet$2
+.subckt synapse vi v_ctrl v_in ve vdd v_out vss
+Xpfet$23$1_0 vi vdd vdd m1_44_2533# pfet$23$1
+Xnfet$37$1_2 m1_344_2455# nfet$39$1_0/dw_n710_n652# m1_344_2455# vss vss nfet$37$1
+Xnfet$36$1_0 nfet$39$1_0/dw_n710_n652# v_ctrl v_out m1_2266_n82# vss nfet$36$1
+Xpfet$22$1_0 v_in vdd vdd m1_856_n14# pfet$22$1
+Xpfet$22$1_1 m1_856_n14# vdd m1_44_2533# m1_344_2455# pfet$22$1
+Xnfet$39$1_0 m2_640_1617# nfet$39$1_0/dw_n710_n652# m1_1434_n778# v_in vss nfet$39$1
+Xpfet$22$1_2 m2_640_1617# vdd vdd m2_640_1617# pfet$22$1
+Xpfet$21$1_0 m2_640_1617# m1_1750_2493# vdd vdd pfet$21$1
+Xnfet$38$1_0 nfet$39$1_0/dw_n710_n652# m1_344_2455# m1_2266_n82# vss vss nfet$38$1
+Xpfet$20$1_0 v_ctrl v_out m1_1750_2493# vdd pfet$20$1
+Xnfet$37$1_1 m1_856_n14# nfet$39$1_0/dw_n710_n652# v_in vss vss nfet$37$1
+Xnfet$37$1_0 m1_1434_n778# nfet$39$1_0/dw_n710_n652# ve vss vss nfet$37$1
 .ends
 
 .subckt gf180mcu_fd_sc_mcu9t5v0__inv_1$4 I VDD VSS ZN VNW VPW
@@ -413,51 +339,32 @@ Xswmatrix_row_10_19 PIN[20] BUS[1] BUS[3] BUS[4] BUS[6] BUS[7] BUS[8] BUS[9] swm
 + vss vdd swmatrix_row_10
 .ends
 
-.subckt pfet$23$1 a_28_n136# w_n232_n142# a_94_0# a_n92_n2#
-X0 a_94_0# a_28_n136# a_n92_n2# w_n232_n142# pfet_03v3 ad=0.2822p pd=2.18u as=0.2822p ps=2.18u w=0.42u l=0.28u
+.subckt pfet a_150_0# a_38_n60# a_n92_0# w_n230_n138#
+X0 a_150_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.286p pd=2.18u as=0.286p ps=2.18u w=0.44u l=0.56u
 .ends
 
-.subckt nfet$37$1 a_n84_n2# dw_n710_n726# a_30_n132# a_94_0# w_n710_n726#
-X0 a_94_0# a_30_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.28u
+.subckt cap_mim m4_n120_n120# m4_0_0#
+X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=6u c_length=5u
 .ends
 
-.subckt nfet$36$1 dw_n710_n726# a_30_n132# a_n84_0# a_94_0# w_n710_n726#
-X0 a_94_0# a_30_n132# a_n84_0# w_n710_n726# nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+.subckt nfet$3 a_1158_0# a_n84_n2# dw_n710_n726# a_38_n132# w_n710_n726#
+X0 a_1158_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=5.6u
 .ends
 
-.subckt pfet$22$1 a_28_144# w_n232_n142# a_94_0# a_n92_n2#
-X0 a_94_0# a_28_144# a_n92_n2# w_n232_n142# pfet_03v3 ad=0.2822p pd=2.18u as=0.2822p ps=2.18u w=0.42u l=0.28u
+.subckt nfet$1 a_n84_n2# a_374_0# dw_n710_n726# a_38_n132# w_n710_n726#
+X0 a_374_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=1.68u
 .ends
 
-.subckt nfet$39$1 a_n84_n2# dw_n710_n652# a_94_0# a_30_144# w_n710_n652#
-X0 a_94_0# a_30_144# a_n84_n2# w_n710_n652# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.28u
+.subckt nfet a_150_0# dw_n710_n726# a_n84_0# a_38_n132# w_n710_n726#
+X0 a_150_0# a_38_n132# a_n84_0# w_n710_n726# nfet_03v3 ad=0.2684p pd=2.1u as=0.2684p ps=2.1u w=0.44u l=0.56u
 .ends
 
-.subckt pfet$21$1 a_28_n136# a_n92_0# a_94_0# w_n230_n138#
-X0 a_94_0# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=1.82p pd=6.9u as=1.82p ps=6.9u w=2.8u l=0.28u
+.subckt pfet$1 a_38_n60# a_n92_0# a_318_0# w_n230_n138#
+X0 a_318_0# a_38_n60# a_n92_0# w_n230_n138# pfet_03v3 ad=0.546p pd=2.98u as=0.546p ps=2.98u w=0.84u l=1.4u
 .ends
 
-.subckt nfet$38$1 dw_n710_n652# a_30_260# a_n84_0# a_94_0# w_n710_n652#
-X0 a_94_0# a_30_260# a_n84_0# w_n710_n652# nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-.ends
-
-.subckt pfet$20$1 a_28_620# a_n92_0# a_94_0# w_n230_n138#
-X0 a_94_0# a_28_620# a_n92_0# w_n230_n138# pfet_03v3 ad=1.82p pd=6.9u as=1.82p ps=6.9u w=2.8u l=0.28u
-.ends
-
-.subckt synapse vi v_ctrl v_in ve vdd v_out vss
-Xpfet$23$1_0 vi vdd vdd m1_44_2533# pfet$23$1
-Xnfet$37$1_2 m1_344_2455# nfet$39$1_0/dw_n710_n652# m1_344_2455# vss vss nfet$37$1
-Xnfet$36$1_0 nfet$39$1_0/dw_n710_n652# v_ctrl v_out m1_2266_n82# vss nfet$36$1
-Xpfet$22$1_0 v_in vdd vdd m1_856_n14# pfet$22$1
-Xpfet$22$1_1 m1_856_n14# vdd m1_44_2533# m1_344_2455# pfet$22$1
-Xnfet$39$1_0 m2_640_1617# nfet$39$1_0/dw_n710_n652# m1_1434_n778# v_in vss nfet$39$1
-Xpfet$22$1_2 m2_640_1617# vdd vdd m2_640_1617# pfet$22$1
-Xpfet$21$1_0 m2_640_1617# m1_1750_2493# vdd vdd pfet$21$1
-Xnfet$38$1_0 nfet$39$1_0/dw_n710_n652# m1_344_2455# m1_2266_n82# vss vss nfet$38$1
-Xpfet$20$1_0 v_ctrl v_out m1_1750_2493# vdd pfet$20$1
-Xnfet$37$1_1 m1_856_n14# nfet$39$1_0/dw_n710_n652# v_in vss vss nfet$37$1
-Xnfet$37$1_0 m1_1434_n778# nfet$39$1_0/dw_n710_n652# ve vss vss nfet$37$1
+.subckt nfet$2 a_n84_n2# a_194_0# dw_n710_n726# a_38_n132# w_n710_n726#
+X0 a_194_0# a_38_n132# a_n84_n2# w_n710_n726# nfet_03v3 ad=0.2646p pd=2.1u as=0.2646p ps=2.1u w=0.42u l=0.78u
 .ends
 
 .subckt AH_neuron vdd Current_in v_bias vout vss
@@ -501,7 +408,7 @@ X0 ZN I VDD VNW pfet_05v0 ad=0.8052p pd=4.54u as=0.8052p ps=4.54u w=1.83u l=0.5u
 X1 ZN I VSS VPW nfet_05v0 ad=0.5808p pd=3.52u as=0.5808p ps=3.52u w=1.32u l=0.6u
 .ends
 
-.subckt DFF_2phase_1$1 Q gated_control PHI_1 D EN PHI_2 VSS VDD
+.subckt DFF_2phase_1$1 Q gated_control PHI_1 D EN PHI_2 VDD VSS
 Xgf180mcu_fd_sc_mcu9t5v0__latq_1$1_0 gf180mcu_fd_sc_mcu9t5v0__latq_1$1_1/Q PHI_2 Q
 + VDD VSS VDD VSS gf180mcu_fd_sc_mcu9t5v0__latq_1$1
 Xgf180mcu_fd_sc_mcu9t5v0__latq_1$1_1 D PHI_1 gf180mcu_fd_sc_mcu9t5v0__latq_1$1_1/Q
@@ -513,76 +420,50 @@ Xgf180mcu_fd_sc_mcu9t5v0__inv_1$2$1_0 gf180mcu_fd_sc_mcu9t5v0__inv_1$2$1_0/I VDD
 .ends
 
 .subckt ShiftReg_row_10_2$2 gc[1] gc[2] gc[3] gc[4] gc[5] gc[6] gc[7] gc[8] gc[9]
-+ gc[10] Q[10] PHI_2 D_in Q[4] Q[9] Q[3] Q[8] Q[5] Q[7] Q[6] Q[1] Q[2] EN PHI_1 VDD
++ gc[10] Q[10] PHI_1 PHI_2 D_in Q[4] Q[9] Q[3] Q[8] Q[5] Q[7] Q[6] Q[1] Q[2] EN VDD
 + VSS
-XDFF_2phase_1$1_0 Q[10] gc[10] PHI_1 Q[9] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_1 Q[9] gc[9] PHI_1 Q[8] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_2 Q[8] gc[8] PHI_1 Q[7] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_3 Q[7] gc[7] PHI_1 Q[6] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_4 Q[6] gc[6] PHI_1 Q[5] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_5 Q[5] gc[5] PHI_1 Q[4] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_6 Q[4] gc[4] PHI_1 Q[3] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_7 Q[3] gc[3] PHI_1 Q[2] EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_8 Q[1] gc[1] PHI_1 D_in EN PHI_2 VSS VDD DFF_2phase_1$1
-XDFF_2phase_1$1_9 Q[2] gc[2] PHI_1 Q[1] EN PHI_2 VSS VDD DFF_2phase_1$1
+XDFF_2phase_1$1_0 Q[10] gc[10] PHI_1 Q[9] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_1 Q[9] gc[9] PHI_1 Q[8] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_2 Q[8] gc[8] PHI_1 Q[7] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_3 Q[7] gc[7] PHI_1 Q[6] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_4 Q[6] gc[6] PHI_1 Q[5] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_5 Q[5] gc[5] PHI_1 Q[4] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_6 Q[4] gc[4] PHI_1 Q[3] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_7 Q[3] gc[3] PHI_1 Q[2] EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_8 Q[1] gc[1] PHI_1 D_in EN PHI_2 VDD VSS DFF_2phase_1$1
+XDFF_2phase_1$1_9 Q[2] gc[2] PHI_1 Q[1] EN PHI_2 VDD VSS DFF_2phase_1$1
 .ends
 
-.subckt top_level v_bias vout1 Current_in1
-XAH_neuron$7_2 v_bias VSUBS AH_neuron$7_2/vout AH_neuron$7_2/m1_335_n170# AH_neuron$7_2/vdd
-+ AH_neuron$3_0/nfet_0/dw_n710_n726# AH_neuron$7_2/Current_in AH_neuron$7_2/m2_381_1901#
-+ AH_neuron$7
-XAH_neuron$7_3 v_bias VSUBS AH_neuron$7_3/vout AH_neuron$7_3/m1_335_n170# AH_neuron$7_3/vdd
-+ AH_neuron$5_0/nfet_0/dw_n710_n726# AH_neuron$7_3/Current_in AH_neuron$7_3/m2_381_1901#
-+ AH_neuron$7
-XAH_neuron$5_0 AH_neuron$7_3/Current_in v_bias AH_neuron$7_3/m1_335_n170# AH_neuron$5_0/nfet_0/dw_n710_n726#
-+ AH_neuron$7_3/vdd VSUBS AH_neuron$7_3/vout AH_neuron$7_3/m2_381_1901# AH_neuron$5
-XAH_neuron$3_0 v_bias AH_neuron$3_0/nfet_0/dw_n710_n726# AH_neuron$7_2/vdd VSUBS AH_neuron$7_2/m1_335_n170#
-+ AH_neuron$7_2/m2_381_1901# AH_neuron$7_2/vout AH_neuron$7_2/Current_in AH_neuron$3
-XAH_neuron$6_0 AH_neuron$6_0/vdd AH_neuron$6_0/Current_in v_bias AH_neuron$6_0/vout
-+ VSUBS AH_neuron$6
-XAH_neuron$4_0 v_bias AH_neuron$4_0/nfet_0/dw_n710_n726# AH_neuron$7_1/vdd VSUBS AH_neuron$7_1/m1_335_n170#
-+ AH_neuron$7_1/vout AH_neuron$7_1/m2_381_1901# AH_neuron$7_1/Current_in AH_neuron$4
-XAH_neuron$2_0 v_bias AH_neuron$2_0/nfet_0/dw_n710_n726# AH_neuron$7_0/vdd VSUBS AH_neuron$7_0/m1_335_n170#
-+ AH_neuron$7_0/Current_in AH_neuron$7_0/m2_381_1901# AH_neuron$7_0/vout AH_neuron$2
-Xswmatrix_24_by_10_0 swmatrix_24_by_10_0/D_out Current_in1 AH_neuron$7_0/vout AH_neuron$7_0/Current_in
-+ AH_neuron$7_2/vout AH_neuron$7_2/Current_in AH_neuron$7_1/vout AH_neuron$7_1/Current_in
-+ AH_neuron$7_3/vout AH_neuron$7_3/Current_in AH_neuron$6_0/vout AH_neuron$6_0/Current_in
-+ synapse_0/v_out synapse_0/v_in swmatrix_24_by_10_0/PIN[15] swmatrix_24_by_10_0/PIN[16]
-+ swmatrix_24_by_10_0/PIN[17] swmatrix_24_by_10_0/PIN[21] swmatrix_24_by_10_0/PIN[18]
-+ swmatrix_24_by_10_0/PIN[19] swmatrix_24_by_10_0/PIN[20] swmatrix_24_by_10_0/PIN[22]
-+ swmatrix_24_by_10_0/PIN[23] swmatrix_24_by_10_0/PIN[24] vout1 swmatrix_24_by_10_0/d_in
-+ ShiftReg_row_10_2$2_0/EN swmatrix_24_by_10_0/clk swmatrix_24_by_10_0/BUS[1] swmatrix_24_by_10_0/BUS[2]
-+ swmatrix_24_by_10_0/BUS[3] swmatrix_24_by_10_0/BUS[4] swmatrix_24_by_10_0/BUS[5]
-+ swmatrix_24_by_10_0/BUS[6] swmatrix_24_by_10_0/BUS[7] swmatrix_24_by_10_0/BUS[8]
-+ swmatrix_24_by_10_0/BUS[9] swmatrix_24_by_10_0/BUS[10] ShiftReg_row_10_2$2_0/PHI_1
-+ ShiftReg_row_10_2$2_0/PHI_2 synapse_5/vdd VSUBS swmatrix_24_by_10
-Xsynapse_0 synapse_0/vi synapse_0/v_ctrl synapse_0/v_in synapse_0/ve synapse_0/vdd
-+ synapse_0/v_out VSUBS synapse
-Xsynapse_1 synapse_5/vi synapse_1/v_ctrl synapse_1/v_in synapse_5/ve synapse_5/vdd
-+ synapse_1/v_out VSUBS synapse
-Xsynapse_2 synapse_5/vi synapse_2/v_ctrl synapse_2/v_in synapse_5/ve synapse_5/vdd
-+ synapse_2/v_out VSUBS synapse
-Xsynapse_3 synapse_5/vi synapse_3/v_ctrl synapse_3/v_in synapse_5/ve synapse_5/vdd
-+ synapse_3/v_out VSUBS synapse
-XAH_neuron_0 AH_neuron_0/vdd Current_in1 v_bias vout1 VSUBS AH_neuron
-Xsynapse_4 synapse_5/vi synapse_4/v_ctrl synapse_4/v_in synapse_5/ve synapse_5/vdd
-+ synapse_4/v_out VSUBS synapse
-Xsynapse_5 synapse_5/vi synapse_5/v_ctrl synapse_5/v_in synapse_5/ve synapse_5/vdd
-+ synapse_5/v_out VSUBS synapse
+.subckt top_level vi vss vout_synp_0 v_in_synp_0 vout_synp_1 v_in_synp_1 vout_synp_2
++ v_in_synp_2 vout_synp_3 v_in_synp_3 vout_synp_4 v_in_synp_4 vout_synp_5 v_in_synp_5
++ vbias_AH vout_AH_0 I_in_AH_0 vout_AH_1 I_in_AH_1 vout_AH_2 I_in_AH_2 vout_AH_3 I_in_AH_3
++ vout_AH_4 I_in_AH_4 enable clk D_in vdd ve
+Xsynapse_0 vi synapse_0/v_ctrl v_in_synp_2 ve vdd vout_synp_2 vss synapse
+Xswmatrix_24_by_10_0 swmatrix_24_by_10_0/D_out I_in_AH_0 vout_AH_1 I_in_AH_1 vout_AH_2
++ I_in_AH_2 vout_AH_3 I_in_AH_3 vout_AH_4 I_in_AH_4 swmatrix_24_by_10_0/PIN[11] swmatrix_24_by_10_0/PIN[12]
++ vout_synp_0 v_in_synp_0 vout_synp_1 v_in_synp_1 vout_synp_2 vout_synp_4 v_in_synp_2
++ vout_synp_3 v_in_synp_3 v_in_synp_4 vout_synp_5 v_in_synp_5 vout_AH_0 D_in enable
++ clk swmatrix_24_by_10_0/BUS[1] swmatrix_24_by_10_0/BUS[2] swmatrix_24_by_10_0/BUS[3]
++ swmatrix_24_by_10_0/BUS[4] swmatrix_24_by_10_0/BUS[5] swmatrix_24_by_10_0/BUS[6]
++ swmatrix_24_by_10_0/BUS[7] swmatrix_24_by_10_0/BUS[8] swmatrix_24_by_10_0/BUS[9]
++ swmatrix_24_by_10_0/BUS[10] ShiftReg_row_10_2$2_0/PHI_1 ShiftReg_row_10_2$2_0/PHI_2
++ vdd vss swmatrix_24_by_10
+Xsynapse_1 vi synapse_1/v_ctrl v_in_synp_4 ve vdd vout_synp_4 vss synapse
+Xsynapse_2 vi synapse_2/v_ctrl v_in_synp_0 ve vdd vout_synp_0 vss synapse
+XAH_neuron_0 vdd I_in_AH_3 vbias_AH vout_AH_3 vss AH_neuron
+Xsynapse_3 vi synapse_3/v_ctrl v_in_synp_1 ve vdd vout_synp_1 vss synapse
+XAH_neuron_1 vdd I_in_AH_2 vbias_AH vout_AH_2 vss AH_neuron
+Xsynapse_4 vi synapse_4/v_ctrl v_in_synp_3 ve vdd vout_synp_3 vss synapse
+XAH_neuron_2 vdd I_in_AH_1 vbias_AH vout_AH_1 vss AH_neuron
+Xsynapse_5 vi synapse_5/v_ctrl v_in_synp_5 ve vdd vout_synp_5 vss synapse
+XAH_neuron_3 vdd I_in_AH_0 vbias_AH vout_AH_0 vss AH_neuron
+XAH_neuron_4 vdd I_in_AH_4 vbias_AH vout_AH_4 vss AH_neuron
 XShiftReg_row_10_2$2_0 ShiftReg_row_10_2$2_0/gc[1] ShiftReg_row_10_2$2_0/gc[2] ShiftReg_row_10_2$2_0/gc[3]
 + ShiftReg_row_10_2$2_0/gc[4] ShiftReg_row_10_2$2_0/gc[5] ShiftReg_row_10_2$2_0/gc[6]
 + ShiftReg_row_10_2$2_0/gc[7] ShiftReg_row_10_2$2_0/gc[8] ShiftReg_row_10_2$2_0/gc[9]
-+ ShiftReg_row_10_2$2_0/gc[10] ShiftReg_row_10_2$2_0/Q[10] ShiftReg_row_10_2$2_0/PHI_2
-+ swmatrix_24_by_10_0/D_out ShiftReg_row_10_2$2_0/Q[4] ShiftReg_row_10_2$2_0/Q[9]
-+ ShiftReg_row_10_2$2_0/Q[3] ShiftReg_row_10_2$2_0/Q[8] ShiftReg_row_10_2$2_0/Q[5]
-+ ShiftReg_row_10_2$2_0/Q[7] ShiftReg_row_10_2$2_0/Q[6] ShiftReg_row_10_2$2_0/Q[1]
-+ ShiftReg_row_10_2$2_0/Q[2] ShiftReg_row_10_2$2_0/EN ShiftReg_row_10_2$2_0/PHI_1
-+ synapse_5/vdd VSUBS ShiftReg_row_10_2$2
-XAH_neuron$7_0 v_bias VSUBS AH_neuron$7_0/vout AH_neuron$7_0/m1_335_n170# AH_neuron$7_0/vdd
-+ AH_neuron$2_0/nfet_0/dw_n710_n726# AH_neuron$7_0/Current_in AH_neuron$7_0/m2_381_1901#
-+ AH_neuron$7
-XAH_neuron$7_1 v_bias VSUBS AH_neuron$7_1/vout AH_neuron$7_1/m1_335_n170# AH_neuron$7_1/vdd
-+ AH_neuron$4_0/nfet_0/dw_n710_n726# AH_neuron$7_1/Current_in AH_neuron$7_1/m2_381_1901#
-+ AH_neuron$7
++ ShiftReg_row_10_2$2_0/gc[10] ShiftReg_row_10_2$2_0/Q[10] ShiftReg_row_10_2$2_0/PHI_1
++ ShiftReg_row_10_2$2_0/PHI_2 swmatrix_24_by_10_0/D_out synapse_0/v_ctrl ShiftReg_row_10_2$2_0/Q[9]
++ synapse_4/v_ctrl ShiftReg_row_10_2$2_0/Q[8] synapse_3/v_ctrl ShiftReg_row_10_2$2_0/Q[7]
++ synapse_2/v_ctrl synapse_5/v_ctrl synapse_1/v_ctrl enable vdd vss ShiftReg_row_10_2$2
 .ends
 
