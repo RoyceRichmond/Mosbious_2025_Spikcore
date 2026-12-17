@@ -145,3 +145,4 @@ This project includes a reference design to demonstrate the library structure an
 
 This example demonstrates the proper use of the library naming conventions (`core_*` for design libraries, `tb_*` for testbenches) and serves as a starting point for developing your own analog circuits.
 -->
+updates on tetbench are on repo
